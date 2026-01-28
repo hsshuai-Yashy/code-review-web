@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>波派AI的代码审查网站</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/github.min.css">
+</head>
+<body>
+    <!-- 头部 -->
+    <header>
+        <h1>🤖 波派AI的代码审查网站</h1>
+        <p class="subtitle">智能代码审查，让代码质量更上一层楼</p>
+    </header>
+    
+    <!-- 主内容区 -->
+    <main class="container">
+        <!-- 输入表单区 -->
+        <section id="input-section" class="card">
+            <h2>开始审查</h2>
+            <div class="form-group">
+                <label for="repo-url">Git 仓库 URL</label>
+                <input 
+                    type="text" 
+                    id="repo-url" 
+                    class="input-field"
+                    placeholder="例如: https://github.com/openspug/spug.git"
+                    autocomplete="off"
+                >
+            </div>
+            <div class="form-group">
+                <label for="branch">分支名</label>
+                <input 
+                    type="text" 
+                    id="branch" 
+                    class="input-field"
+                    placeholder="例如: 3.0"
+                    autocomplete="off"
+                >
+            </div>
+            <button id="start-btn" class="btn btn-primary">
+                <span class="btn-text">开始审查</span>
+            </button>
+            <div id="input-error" class="error-message"></div>
+        </section>
+        
+        <!-- 状态显示区 -->
+        <section id="status-section" class="card" style="display: none;">
+            <div class="status-container">
+                <div class="loader"></div>
+                <div class="status-info">
+                    <h3 id="status-text">正在审查中...</h3>
+                    <div id="timer" class="timer">00:00</div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- 结果显示区 -->
+        <section id="result-section" class="card" style="display: none;">
+            <div class="result-header">
+                <h2>审查报告</h2>
+                <button id="download-btn" class="btn btn-secondary">
+                    📥 下载报告
+                </button>
+            </div>
+            <div id="markdown-content" class="markdown-body"></div>
+        </section>
+        
+        <!-- 错误显示区 -->
+        <section id="error-section" class="card error-card" style="display: none;">
+            <h3>❌ 审查失败</h3>
+            <div id="error-message" class="error-detail"></div>
+            <button id="retry-btn" class="btn btn-primary">重新开始</button>
+        </section>
+    </main>
+    
+    <!-- 页脚 -->
+    <footer>
+        <p>© 2026 波派AI的代码审查网站 | 让代码审查更简单、更智能</p>
+    </footer>
+    
+    <!-- JavaScript库 -->
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
