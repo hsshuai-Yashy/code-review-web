@@ -49,6 +49,7 @@ pip install -r backend/requirements.txt
 ### 3. 验证Claude CLI
 
 确保Claude CLI已正确安装：
+[Claude CLI安装与代码审查agent安装教程](https://blog.csdn.net/ya_shy/article/details/157249155?spm=1001.2014.3001.5502)
 
 ```bash
 # Linux/Mac
