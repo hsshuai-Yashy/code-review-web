@@ -137,8 +137,8 @@ def start_review():
         if task_manager.is_busy():
             return jsonify({
                 'success': False,
-                'error': '已有任务正在运行',
-                'message': '请等待当前任务完成'
+                'error': '系统正忙，请稍后再试',
+                'message': '当前有其他用户正在使用审查服务，请等待几分钟后重试'
             }), 409
         
         # 启动任务

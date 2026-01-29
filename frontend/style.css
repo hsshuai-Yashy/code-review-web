@@ -47,10 +47,11 @@ header .subtitle {
 
 /* 主容器 */
 .container {
-    max-width: 1200px;
+    max-width: 1400px;
     margin: 2rem auto;
     padding: 0 1rem;
     flex: 1;
+    width: 100%;
 }
 
 /* 卡片样式 */
@@ -61,6 +62,13 @@ header .subtitle {
     margin-bottom: 1.5rem;
     box-shadow: var(--shadow);
     transition: box-shadow 0.3s ease;
+    min-width: 600px;
+}
+
+@media (max-width: 768px) {
+    .card {
+        min-width: auto;
+    }
 }
 
 .card:hover {
@@ -71,6 +79,29 @@ header .subtitle {
     color: var(--primary-color);
     margin-bottom: 1.5rem;
     font-size: 1.5rem;
+}
+
+/* 提示信息 */
+.info-tip {
+    background-color: #e8f4fd;
+    border-left: 4px solid var(--primary-color);
+    padding: 0.75rem 1rem;
+    margin-bottom: 1.5rem;
+    border-radius: 4px;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.tip-icon {
+    font-size: 1.2rem;
+    flex-shrink: 0;
+}
+
+.tip-text {
+    font-size: 0.9rem;
+    color: #2c5282;
+    line-height: 1.5;
 }
 
 /* 表单样式 */
@@ -153,6 +184,11 @@ header .subtitle {
     font-size: 0.9rem;
     margin-top: 0.5rem;
     display: none;
+    padding: 0.75rem;
+    background-color: #fff5f5;
+    border-left: 4px solid var(--error-color);
+    border-radius: 4px;
+    line-height: 1.5;
 }
 
 .error-message.show {

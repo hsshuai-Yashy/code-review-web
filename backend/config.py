@@ -26,9 +26,6 @@ class Config:
     GIT_CLONE_TIMEOUT = int(os.getenv('GIT_CLONE_TIMEOUT', 300))
     CLAUDE_TIMEOUT = int(os.getenv('CLAUDE_TIMEOUT', 600))
     
-    # Git配置
-    GIT_DEPTH = 1  # 浅克隆深度
-    
     @classmethod
     def validate(cls):
         """验证配置"""

@@ -215,8 +215,13 @@ class UIController {
     }
 
     showInputError(message) {
-        this.elements.inputError.textContent = message;
+        this.elements.inputError.innerHTML = message;
         this.elements.inputError.classList.add('show');
+        
+        // 5秒后自动隐藏错误提示
+        setTimeout(() => {
+            this.hideInputError();
+        }, 5000);
     }
 
     hideInputError() {

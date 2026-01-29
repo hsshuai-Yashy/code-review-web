@@ -19,13 +19,17 @@
         <!-- 输入表单区 -->
         <section id="input-section" class="card">
             <h2>开始审查</h2>
+            <div class="info-tip">
+                <span class="tip-icon">💡</span>
+                <span class="tip-text">本系统为演示项目，同一时间只支持一个审查任务。如系统正忙，请稍后重试。</span>
+            </div>
             <div class="form-group">
                 <label for="repo-url">Git 仓库 URL</label>
                 <input 
                     type="text" 
                     id="repo-url" 
                     class="input-field"
-                    placeholder="例如: https://github.com/openspug/spug.git"
+                    placeholder="例如: https://github.com/hsshuai-Yashy/code-review-web.git"
                     autocomplete="off"
                 >
             </div>
@@ -35,7 +39,7 @@
                     type="text" 
                     id="branch" 
                     class="input-field"
-                    placeholder="例如: 3.0"
+                    placeholder="例如: master"
                     autocomplete="off"
                 >
             </div>

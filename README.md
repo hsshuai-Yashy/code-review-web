@@ -71,12 +71,14 @@ python backend/app.py
 ### 使用Web界面
 
 1. 在浏览器中打开 `http://localhost:5000`
-2. 输入Git仓库URL（例如：`https://github.com/openspug/spug.git`）
-3. 输入分支名（例如：`3.0`）
+2. 输入Git仓库URL（例如：`https://github.com/hsshuai-Yashy/code-review-web.git`）
+3. 输入分支名（例如：`master`）
 4. 点击"开始审查"按钮
 5. 等待审查完成（界面会显示实时计时）
 6. 查看审查报告
 7. 可选：下载审查报告的Markdown文件
+
+**注意：** 本系统为演示项目，同一时间只支持一个审查任务。如果有其他用户正在使用，请等待几分钟后重试。
 
 ## 项目结构
 
@@ -109,8 +111,8 @@ code-review-web/
 - **请求体：**
   ```json
   {
-    "repo_url": "https://github.com/user/repo.git",
-    "branch": "main"
+    "repo_url": "https://github.com/hsshuai-Yashy/code-review-web.git",
+    "branch": "master"
   }
   ```
 
@@ -184,6 +186,7 @@ uwsgi --http 0.0.0.0:5000 --wsgi-file backend/app.py --callable app
 - 检查仓库URL是否正确
 - 确认网络连接正常
 - 验证仓库是公开的（不支持私有仓库）
+- 注意：完整克隆需要较长时间，请耐心等待
 
 ### 问题：分支切换失败
 - 确认分支名是否正确
@@ -193,12 +196,18 @@ uwsgi --http 0.0.0.0:5000 --wsgi-file backend/app.py --callable app
 - 手动删除 `temp_repos/` 目录
 - 重启服务器会自动清理旧目录
 
+### 问题：代码审查行数不准确
+- ✅ 已修复（v1.2.0）
+- 现在使用 `git init` + `git fetch` 方式获取完整历史
+- Claude可以正确对比commit差异
+- 详见 `GIT_FIX_SUMMARY.md`
+
 ## 限制说明
 
-- 单会话单任务：同一时间只能处理一个审查任务
-- 仅支持公开Git仓库（不支持认证）
-- 不保存历史记录（一次性处理）
-- 依赖Claude CLI工具
+- **单任务模式**：同一时间只能处理一个审查任务（演示项目限制）
+- **仅支持公开Git仓库**：不支持认证（不支持私有仓库）
+- **不保存历史记录**：一次性处理，审查完成后需要及时下载报告
+- **依赖Claude CLI工具**：需要预先安装并配置
 
 ## 开发说明
 

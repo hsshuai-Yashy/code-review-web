@@ -20,7 +20,7 @@ class GitHandler:
     
     def clone_repository(self, repo_url, target_dir):
         """
-        克隆仓库到指定目录
+        克隆仓库到指定目录（使用git init + fetch方式获取完整历史）
         
         Args:
             repo_url: 仓库URL
@@ -38,17 +38,49 @@ class GitHandler:
             # 确保目标目录存在
             os.makedirs(target_dir, exist_ok=True)
             
-            # 构建git clone命令（浅克隆以提高速度）
-            cmd = [
-                'git', 'clone',
-                '--depth', str(Config.GIT_DEPTH),
-                repo_url,
-                target_dir
-            ]
-            
-            # 执行命令
+            # 1. 初始化Git仓库
+            logger.info(f"初始化Git仓库: {target_dir}")
             result = subprocess.run(
-                cmd,
+                ['git', 'init'],
+                cwd=target_dir,
+                capture_output=True,
+                text=True,
+                timeout=30,
+                encoding='utf-8',
+                errors='replace'
+            )
+            
+            if result.returncode != 0:
+                error_msg = result.stderr or result.stdout
+                logger.error(f"Git初始化失败: {error_msg}")
+                raise Exception(f"Git初始化失败: {error_msg}")
+            
+            logger.info("Git仓库初始化成功")
+            
+            # 2. 添加远程仓库
+            logger.info(f"添加远程仓库: {repo_url}")
+            result = subprocess.run(
+                ['git', 'remote', 'add', 'origin', repo_url],
+                cwd=target_dir,
+                capture_output=True,
+                text=True,
+                timeout=30,
+                encoding='utf-8',
+                errors='replace'
+            )
+            
+            if result.returncode != 0:
+                error_msg = result.stderr or result.stdout
+                logger.error(f"添加远程仓库失败: {error_msg}")
+                raise Exception(f"添加远程仓库失败: {error_msg}")
+            
+            logger.info("远程仓库添加成功")
+            
+            # 3. Fetch远程仓库（获取完整历史）
+            logger.info("开始fetch远程仓库（获取完整历史）...")
+            result = subprocess.run(
+                ['git', 'fetch', 'origin'],
+                cwd=target_dir,
                 capture_output=True,
                 text=True,
                 timeout=self.timeout,
@@ -58,10 +90,10 @@ class GitHandler:
             
             if result.returncode != 0:
                 error_msg = result.stderr or result.stdout
-                logger.error(f"克隆仓库失败: {error_msg}")
-                raise Exception(f"克隆仓库失败: {error_msg}")
+                logger.error(f"Fetch远程仓库失败: {error_msg}")
+                raise Exception(f"Fetch远程仓库失败: {error_msg}")
             
-            logger.info(f"克隆仓库成功: {repo_url}")
+            logger.info(f"Fetch远程仓库成功: {repo_url}")
             return True
             
         except subprocess.TimeoutExpired:
